@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Main Physics — 100 Questions</title>
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#65718a;--blue:#2457d6;--blue2:#eaf0ff;--green:#16834a;--red:#c0393b;--line:#e3e8f1;--shadow:0 8px 28px rgba(25,45,90,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#111d3a;color:white;padding:20px max(18px,calc((100% - 1400px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:#c6d1eb;font-size:13px}
+.wrap{max-width:1400px;margin:22px auto;padding:0 16px}.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.stat{padding:13px 16px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.panel{padding:18px}.question-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue2);padding:5px 9px;border-radius:99px}
+.qtitle{font-size:20px;margin:18px 0 6px}.hint{color:var(--muted);margin:0 0 14px}
+.sourcebox{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f8faff;margin:14px 0}
+.sourcebar{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;font-size:13px;background:#f0f4fc}
+iframe{width:100%;height:430px;border:0;background:white}
+.options{display:grid;gap:10px;margin:16px 0}.option{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:11px;padding:12px;cursor:pointer;background:#fff}
+.option:hover{border-color:#9db5f6}.option input{accent-color:var(--blue);width:17px;height:17px}
+.option.selected{border:2px solid var(--blue);background:#f5f8ff;padding:11px}
+input[type=number]{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:11px 15px;font:600 14px inherit;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#edf1f8;color:#26334d}.outline{background:white;border:1px solid var(--line);color:#26334d}
+button:disabled{opacity:.45;cursor:not-allowed}
+.feedback{display:none;margin-top:16px;padding:14px;border-radius:11px}.feedback.correct{display:block;background:#eaf8f0;border:1px solid #b9e6ca;color:#145b34}.feedback.wrong{display:block;background:#fff0f0;border:1px solid #f1c3c3;color:#8e2929}
+.sidebar h3{margin:0 0 12px}.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.num{padding:9px 0;background:#f1f4f9;color:#33405a;border:1px solid var(--line);border-radius:8px}
+.num.current{background:var(--blue);color:white;border-color:var(--blue)}.num.done{background:#dff3e7;color:#17613a;border-color:#b5dfc5}.num.review{outline:2px solid #e5a13b}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:12px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:#f1f4f9;border:1px solid #ccd3df}.dot.green{background:#dff3e7}.dot.blue{background:var(--blue)}
+.notice{font-size:12px;color:var(--muted);margin-top:14px}
+.result{display:none;margin-top:16px}.result.show{display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{order:-1}.palette{grid-template-columns:repeat(10,1fr)}iframe{height:350px}}
+@media(max-width:520px){.topstats{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.qtitle{font-size:18px}.palette{grid-template-columns:repeat(10,1fr)}iframe{height:300px}}
+</style>
+</head>
+<body>
+<header>
+ <div><h1>JEE Main · Physics Practice</h1><p>100 questions · Answer checking · Source PDF and solutions</p></div>
+ <button class="secondary" onclick="finishTest()">Finish test</button>
+</header>
+<div class="wrap">
+ <div class="topstats">
+  <div class="stat"><small>Question</small><strong id="statQ">1 / 100</strong></div>
+  <div class="stat"><small>Attempted</small><strong id="statAttempt">0</strong></div>
+  <div class="stat"><small>Correct</small><strong id="statCorrect">0</strong></div>
+  <div class="stat"><small>Accuracy</small><strong id="statAccuracy">—</strong></div>
+ </div>
+ <div class="layout">
+  <main class="panel">
+   <div class="question-head"><span class="tag" id="typeTag">MCQ · Physics</span><span id="pageTag" class="hint">Source PDF page 1</span></div>
+   <h2 class="qtitle" id="questionTitle">Question 1</h2>
+   <p class="hint" id="instruction">Read the question in the source PDF panel, then select one option.</p>
+   <div class="sourcebox">
+    <div class="sourcebar"><strong>Question from your PDF</strong><span id="pdfPageLabel">Page 1 of 32</span></div>
+    <iframe id="pdfFrame" title="Question source PDF" src="jeemainstop100.pdf#page=1&view=FitH"></iframe>
+   </div>
+   <div id="mcqOptions" class="options"></div>
+   <div id="numericArea" style="display:none">
+    <label for="numericAnswer"><strong>Enter your numerical answer</strong></label>
+    <input id="numericAnswer" type="number" step="any" placeholder="Enter answer">
+   </div>
+   <div class="actions">
+    <button class="primary" id="submitBtn" onclick="submitAnswer()">Submit answer</button>
+    <button class="outline" onclick="toggleReview()">Mark for review</button>
+    <button class="secondary" onclick="previousQuestion()">← Previous</button>
+    <button class="secondary" onclick="nextQuestion()">Next →</button>
+   </div>
+   <div id="feedback" class="feedback" aria-live="polite"></div>
+   <div class="actions">
+    <button class="outline" onclick="showSolution()">View solution in PDF</button>
+    <button class="outline" onclick="clearAnswer()">Clear response</button>
+   </div>
+   <div id="solutionInfo" class="notice"></div>
+   <div id="resultPanel" class="result panel"></div>
+  </main>
+  <aside class="panel sidebar">
+   <h3>Question palette</h3>
+   <div class="legend"><span><i class="dot green"></i>Answered</span><span><i class="dot blue"></i>Current</span><span><i class="dot"></i>Not answered</span></div>
+   <div id="palette" class="palette"></div>
+   <p class="notice">Questions 1–80 are four-option MCQs. Questions 81–100 are numerical-answer questions in the supplied PDF, so they use a number input rather than options.</p>
+   <button class="primary" style="width:100%;margin-top:12px" onclick="finishTest()">Submit / See result</button>
+  </aside>
+ </div>
+</div>
+<footer>Built from the uploaded JEE Main Physics 100-question PDF. Keep this HTML file and jeemainstop100.pdf in the same folder.</footer>
+<script>
+const questions = [{"id": 1, "kind": "mcq", "answer": 4, "sourcePage": 1, "solutionPage": 19}, {"id": 2, "kind": "mcq", "answer": 1, "sourcePage": 1, "solutionPage": 19}, {"id": 3, "kind": "mcq", "answer": 2, "sourcePage": 1, "solutionPage": 19}, {"id": 4, "kind": "mcq", "answer": 2, "sourcePage": 1, "solutionPage": 19}, {"id": 5, "kind": "mcq", "answer": 2, "sourcePage": 1, "solutionPage": 19}, {"id": 6, "kind": "mcq", "answer": 1, "sourcePage": 1, "solutionPage": 19}, {"id": 7, "kind": "mcq", "answer": 3, "sourcePage": 1, "solutionPage": 19}, {"id": 8, "kind": "mcq", "answer": 3, "sourcePage": 2, "solutionPage": 20}, {"id": 9, "kind": "mcq", "answer": 1, "sourcePage": 2, "solutionPage": 20}, {"id": 10, "kind": "mcq", "answer": 4, "sourcePage": 2, "solutionPage": 20}, {"id": 11, "kind": "mcq", "answer": 3, "sourcePage": 2, "solutionPage": 20}, {"id": 12, "kind": "mcq", "answer": 4, "sourcePage": 2, "solutionPage": 20}, {"id": 13, "kind": "mcq", "answer": 2, "sourcePage": 2, "solutionPage": 20}, {"id": 14, "kind": "mcq", "answer": 1, "sourcePage": 2, "solutionPage": 20}, {"id": 15, "kind": "mcq", "answer": 1, "sourcePage": 3, "solutionPage": 21}, {"id": 16, "kind": "mcq", "answer": 1, "sourcePage": 3, "solutionPage": 21}, {"id": 17, "kind": "mcq", "answer": 1, "sourcePage": 3, "solutionPage": 21}, {"id": 18, "kind": "mcq", "answer": 4, "sourcePage": 3, "solutionPage": 21}, {"id": 19, "kind": "mcq", "answer": 3, "sourcePage": 3, "solutionPage": 21}, {"id": 20, "kind": "mcq", "answer": 3, "sourcePage": 3, "solutionPage": 21}, {"id": 21, "kind": "mcq", "answer": 4, "sourcePage": 4, "solutionPage": 21}, {"id": 22, "kind": "mcq", "answer": 2, "sourcePage": 4, "solutionPage": 21}, {"id": 23, "kind": "mcq", "answer": 4, "sourcePage": 4, "solutionPage": 21}, {"id": 24, "kind": "mcq", "answer": 2, "sourcePage": 4, "solutionPage": 21}, {"id": 25, "kind": "mcq", "answer": 3, "sourcePage": 4, "solutionPage": 21}, {"id": 26, "kind": "mcq", "answer": 3, "sourcePage": 4, "solutionPage": 22}, {"id": 27, "kind": "mcq", "answer": 3, "sourcePage": 4, "solutionPage": 22}, {"id": 28, "kind": "mcq", "answer": 2, "sourcePage": 5, "solutionPage": 22}, {"id": 29, "kind": "mcq", "answer": 1, "sourcePage": 5, "solutionPage": 22}, {"id": 30, "kind": "mcq", "answer": 4, "sourcePage": 5, "solutionPage": 22}, {"id": 31, "kind": "mcq", "answer": 2, "sourcePage": 5, "solutionPage": 22}, {"id": 32, "kind": "mcq", "answer": 1, "sourcePage": 5, "solutionPage": 22}, {"id": 33, "kind": "mcq", "answer": 1, "sourcePage": 5, "solutionPage": 23}, {"id": 34, "kind": "mcq", "answer": 3, "sourcePage": 6, "solutionPage": 23}, {"id": 35, "kind": "mcq", "answer": 2, "sourcePage": 6, "solutionPage": 23}, {"id": 36, "kind": "mcq", "answer": 3, "sourcePage": 6, "solutionPage": 23}, {"id": 37, "kind": "mcq", "answer": 3, "sourcePage": 6, "solutionPage": 23}, {"id": 38, "kind": "mcq", "answer": 4, "sourcePage": 6, "solutionPage": 23}, {"id": 39, "kind": "mcq", "answer": 3, "sourcePage": 7, "solutionPage": 23}, {"id": 40, "kind": "mcq", "answer": 3, "sourcePage": 7, "solutionPage": 23}, {"id": 41, "kind": "mcq", "answer": 1, "sourcePage": 7, "solutionPage": 24}, {"id": 42, "kind": "mcq", "answer": 2, "sourcePage": 7, "solutionPage": 24}, {"id": 43, "kind": "mcq", "answer": 1, "sourcePage": 7, "solutionPage": 24}, {"id": 44, "kind": "mcq", "answer": 1, "sourcePage": 7, "solutionPage": 24}, {"id": 45, "kind": "mcq", "answer": 1, "sourcePage": 7, "solutionPage": 24}, {"id": 46, "kind": "mcq", "answer": 3, "sourcePage": 7, "solutionPage": 24}, {"id": 47, "kind": "mcq", "answer": 4, "sourcePage": 7, "solutionPage": 24}, {"id": 48, "kind": "mcq", "answer": 2, "sourcePage": 7, "solutionPage": 24}, {"id": 49, "kind": "mcq", "answer": 2, "sourcePage": 8, "solutionPage": 25}, {"id": 50, "kind": "mcq", "answer": 3, "sourcePage": 8, "solutionPage": 25}, {"id": 51, "kind": "mcq", "answer": 4, "sourcePage": 8, "solutionPage": 25}, {"id": 52, "kind": "mcq", "answer": 3, "sourcePage": 8, "solutionPage": 25}, {"id": 53, "kind": "mcq", "answer": 2, "sourcePage": 8, "solutionPage": 25}, {"id": 54, "kind": "mcq", "answer": 4, "sourcePage": 8, "solutionPage": 25}, {"id": 55, "kind": "mcq", "answer": 4, "sourcePage": 8, "solutionPage": 25}, {"id": 56, "kind": "mcq", "answer": 2, "sourcePage": 9, "solutionPage": 25}, {"id": 57, "kind": "mcq", "answer": 4, "sourcePage": 9, "solutionPage": 26}, {"id": 58, "kind": "mcq", "answer": 3, "sourcePage": 9, "solutionPage": 26}, {"id": 59, "kind": "mcq", "answer": 4, "sourcePage": 9, "solutionPage": 26}, {"id": 60, "kind": "mcq", "answer": 4, "sourcePage": 9, "solutionPage": 26}, {"id": 61, "kind": "mcq", "answer": 2, "sourcePage": 9, "solutionPage": 26}, {"id": 62, "kind": "mcq", "answer": 4, "sourcePage": 9, "solutionPage": 26}, {"id": 63, "kind": "mcq", "answer": 2, "sourcePage": 10, "solutionPage": 26}, {"id": 64, "kind": "mcq", "answer": 1, "sourcePage": 10, "solutionPage": 26}, {"id": 65, "kind": "mcq", "answer": 2, "sourcePage": 10, "solutionPage": 27}, {"id": 66, "kind": "mcq", "answer": 3, "sourcePage": 10, "solutionPage": 27}, {"id": 67, "kind": "mcq", "answer": 4, "sourcePage": 10, "solutionPage": 27}, {"id": 68, "kind": "mcq", "answer": 1, "sourcePage": 10, "solutionPage": 27}, {"id": 69, "kind": "mcq", "answer": 2, "sourcePage": 10, "solutionPage": 27}, {"id": 70, "kind": "mcq", "answer": 4, "sourcePage": 11, "solutionPage": 27}, {"id": 71, "kind": "mcq", "answer": 2, "sourcePage": 11, "solutionPage": 27}, {"id": 72, "kind": "mcq", "answer": 2, "sourcePage": 11, "solutionPage": 27}, {"id": 73, "kind": "mcq", "answer": 1, "sourcePage": 11, "solutionPage": 28}, {"id": 74, "kind": "mcq", "answer": 2, "sourcePage": 11, "solutionPage": 28}, {"id": 75, "kind": "mcq", "answer": 2, "sourcePage": 12, "solutionPage": 28}, {"id": 76, "kind": "mcq", "answer": 4, "sourcePage": 12, "solutionPage": 28}, {"id": 77, "kind": "mcq", "answer": 3, "sourcePage": 12, "solutionPage": 28}, {"id": 78, "kind": "mcq", "answer": 2, "sourcePage": 12, "solutionPage": 28}, {"id": 79, "kind": "mcq", "answer": 2, "sourcePage": 12, "solutionPage": 28}, {"id": 80, "kind": "mcq", "answer": 1, "sourcePage": 12, "solutionPage": 28}, {"id": 81, "kind": "numeric", "answer": "3", "sourcePage": 13, "solutionPage": 29}, {"id": 82, "kind": "numeric", "answer": "13", "sourcePage": 13, "solutionPage": 29}, {"id": 83, "kind": "numeric", "answer": "25", "sourcePage": 13, "solutionPage": 29}, {"id": 84, "kind": "numeric", "answer": "15", "sourcePage": 13, "solutionPage": 29}, {"id": 85, "kind": "numeric", "answer": "2", "sourcePage": 13, "solutionPage": 29}, {"id": 86, "kind": "numeric", "answer": "4", "sourcePage": 13, "solutionPage": 29}, {"id": 87, "kind": "numeric", "answer": "11", "sourcePage": 13, "solutionPage": 29}, {"id": 88, "kind": "numeric", "answer": "219", "sourcePage": 13, "solutionPage": 29}, {"id": 89, "kind": "numeric", "answer": "2", "sourcePage": 14, "solutionPage": 30}, {"id": 90, "kind": "numeric", "answer": "2", "sourcePage": 14, "solutionPage": 30}, {"id": 91, "kind": "numeric", "answer": "6", "sourcePage": 14, "solutionPage": 30}, {"id": 92, "kind": "numeric", "answer": "45", "sourcePage": 14, "solutionPage": 30}, {"id": 93, "kind": "numeric", "answer": "4", "sourcePage": 14, "solutionPage": 30}, {"id": 94, "kind": "numeric", "answer": "480", "sourcePage": 14, "solutionPage": 30}, {"id": 95, "kind": "numeric", "answer": "9", "sourcePage": 14, "solutionPage": 30}, {"id": 96, "kind": "numeric", "answer": "5", "sourcePage": 15, "solutionPage": 31}, {"id": 97, "kind": "numeric", "answer": "20", "sourcePage": 15, "solutionPage": 31}, {"id": 98, "kind": "numeric", "answer": "4", "sourcePage": 15, "solutionPage": 31}, {"id": 99, "kind": "numeric", "answer": "21", "sourcePage": 15, "solutionPage": 31}, {"id": 100, "kind": "numeric", "answer": "1", "sourcePage": 15, "solutionPage": 31}];
+let current = 1;
+const responses = {};
+const submitted = {};
+const reviewed = new Set();
+const $ = id => document.getElementById(id);
+
+function render(){
+ const q = questions[current-1];
+ $('statQ').textContent = `${current} / 100`;
+ $('questionTitle').textContent = `Question ${current}`;
+ $('typeTag').textContent = q.kind === 'mcq' ? 'MCQ · Physics' : 'Numerical answer · Physics';
+ $('instruction').textContent = q.kind === 'mcq'
+   ? 'Read the question in the PDF panel and choose the correct option below.'
+   : 'This question is numerical-answer type in the PDF. Read it in the panel and enter your answer below.';
+ $('pageTag').textContent = `Question source · PDF page ${q.sourcePage}`;
+ $('pdfPageLabel').textContent = `Page ${q.sourcePage} of 32`;
+ $('pdfFrame').src = `jeemainstop100.pdf#page=${q.sourcePage}&view=FitH`;
+ $('mcqOptions').style.display = q.kind === 'mcq' ? 'grid' : 'none';
+ $('numericArea').style.display = q.kind === 'numeric' ? 'block' : 'none';
+ $('submitBtn').textContent = submitted[current] ? 'Check again' : 'Submit answer';
+ if(q.kind === 'mcq'){
+  $('mcqOptions').innerHTML = ['A','B','C','D'].map((v,i)=>`
+   <label class="option ${responses[current]===v?'selected':''}">
+    <input type="radio" name="answer" value="${v}" ${responses[current]===v?'checked':''} onchange="choose('${v}')">
+    <strong>${v}</strong><span>Option ${v}</span>
+   </label>`).join('');
+ } else {
+  $('numericAnswer').value = responses[current] ?? '';
+ }
+ $('feedback').className = 'feedback';
+ $('feedback').textContent = '';
+ if(submitted[current]) displayFeedback(q);
+ $('solutionInfo').textContent = '';
+ updateStats(); renderPalette();
+}
+function choose(v){responses[current]=v;render();}
+function submitAnswer(){
+ const q=questions[current-1];
+ let value = q.kind==='mcq' ? responses[current] : $('numericAnswer').value.trim();
+ if(value===undefined || value===''){alert('Please select or enter an answer first.');return;}
+ if(q.kind==='numeric') responses[current]=value;
+ submitted[current]=true;
+ displayFeedback(q); updateStats(); renderPalette();
+}
+function displayFeedback(q){
+ const box=$('feedback');
+ let correct = q.kind==='mcq' ? responses[current]===['','A','B','C','D'][q.answer] : Number(responses[current])===Number(q.answer);
+ box.className='feedback '+(correct?'correct':'wrong');
+ box.innerHTML = correct
+  ? `<strong>Correct!</strong> Your answer is correct.`
+  : `<strong>Not correct.</strong> Correct answer: <b>${q.kind==='mcq'?['','A','B','C','D'][q.answer]:q.answer}</b>.`;
+}
+function updateStats(){
+ const attempted=Object.keys(responses).filter(k=>responses[k]!=='' && responses[k]!==undefined).length;
+ let correct=0;
+ for(const q of questions){
+  if(submitted[q.id]){
+   correct += q.kind==='mcq' ? (responses[q.id]===['','A','B','C','D'][q.answer]?1:0) : (Number(responses[q.id])===Number(q.answer)?1:0);
+  }
+ }
+ $('statAttempt').textContent=attempted;
+ $('statCorrect').textContent=correct;
+ $('statAccuracy').textContent=submittedCount() ? Math.round(correct/submittedCount()*100)+'%' : '—';
+}
+function submittedCount(){return Object.keys(submitted).filter(k=>submitted[k]).length;}
+function renderPalette(){
+ $('palette').innerHTML=questions.map(q=>`<button class="num ${q.id===current?'current':''} ${responses[q.id]!==undefined?'done':''} ${reviewed.has(q.id)?'review':''}" onclick="goTo(${q.id})" title="Question ${q.id}">${q.id}</button>`).join('');
+}
+function goTo(n){current=Math.max(1,Math.min(100,n));render();}
+function nextQuestion(){goTo(current+1)}
+function previousQuestion(){goTo(current-1)}
+function toggleReview(){reviewed.has(current)?reviewed.delete(current):reviewed.add(current);renderPalette();}
+function clearAnswer(){delete responses[current];delete submitted[current];render();}
+function showSolution(){
+ const q=questions[current-1];
+ $('solutionInfo').innerHTML=`The answer key in your PDF lists the correct answer as <b>${q.kind==='mcq'?['','A','B','C','D'][q.answer]:q.answer}</b>. The hints/solutions section begins around PDF page <b>${q.solutionPage}</b>. Opening the solution page now.`;
+ $('pdfPageLabel').textContent=`Solution reference · page ${q.solutionPage}`;
+ $('pdfFrame').src=`jeemainstop100.pdf#page=${q.solutionPage}&view=FitH`;
+}
+function finishTest(){
+ let correct=0, attempted=0;
+ for(const q of questions){
+  if(responses[q.id]!==undefined && responses[q.id]!==''){
+   attempted++;
+   if(q.kind==='mcq' ? responses[q.id]===['','A','B','C','D'][q.answer] : Number(responses[q.id])===Number(q.answer)) correct++;
+  }
+ }
+ const wrong=attempted-correct, unanswered=100-attempted;
+ $('resultPanel').className='result panel show';
+ $('resultPanel').innerHTML=`<h2>Practice summary</h2><p><b>${correct}</b> correct · <b>${wrong}</b> incorrect · <b>${unanswered}</b> unanswered</p><p>Accuracy among attempted: <b>${attempted?Math.round(correct/attempted*100):0}%</b></p><p class="notice">This practice page reports the number correct; it does not apply a JEE negative-marking scheme.</p>`;
+ $('resultPanel').scrollIntoView({behavior:'smooth',block:'center'});
+}
+render();
+</script>
+</body>
+</html>
